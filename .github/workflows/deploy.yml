@@ -25,10 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-
       - name: Install Zola ${{ env.ZOLA_VERSION }}
         run: |
           curl -fsSL \
@@ -37,10 +33,8 @@ jobs:
           sudo mv zola /usr/local/bin/zola
           zola --version
 
-      - name: Wrap math (content-src/ -> content/) and build
-        run: |
-          python3 scripts/wrap_math.py
-          zola build
+      - name: Build
+        run: zola build
 
       - uses: actions/upload-pages-artifact@v3
         with:

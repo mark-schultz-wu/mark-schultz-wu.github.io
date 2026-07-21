@@ -1,6 +1,6 @@
 # Standard Zola config (built with official zola v0.22.1). Content is authored
-# in content-src/ (plain $..$ math) and generated into content/ by
-# scripts/wrap_math.py — build via `just build`.
+# directly in content/; math goes in {% inline_math() %} / {% display_math() %}
+# shortcodes. Build via `just build`; `just check` lints for raw $..$ math.
 # base_url is the github.io soft-launch URL; switch to the custom domain
 # (https://mark.schultz-wu.com + a populated CNAME) once DNS is pointed at Pages.
 base_url = "https://mark-schultz-wu.github.io"

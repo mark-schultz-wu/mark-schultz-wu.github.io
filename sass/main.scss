@@ -325,6 +325,18 @@ h3:hover .zola-anchor, h4:hover .zola-anchor { opacity: 0.6; }
 .callout-note { background: var(--note-bg); border-color: var(--note-border); }
 .callout-warning { background: var(--warn-bg); border-color: var(--warn-border); }
 
+// Collapsible variant: {% aside(..., fold=true) %}. Summary is the click target.
+.callout-fold {
+  > summary {
+    cursor: pointer;
+    margin: 0;
+    color: var(--muted);
+    &:hover { color: var(--fg); }
+    &::marker { color: var(--note-border); }
+  }
+  &[open] > summary { margin-bottom: 0.5rem; }
+}
+
 // ---- Figures ----------------------------------------------------------------
 .figure {
   margin: 1.8rem 0;

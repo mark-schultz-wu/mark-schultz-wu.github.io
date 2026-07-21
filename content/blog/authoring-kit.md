@@ -11,12 +11,12 @@ changes.
 
 # Math
 
-Inline math like $e = mc^2$ and a prime $f'(x)$ (curly-quote-safe), plus a
+Inline math like {% inline_math() %}e = mc^2{% end %} and a prime {% inline_math() %}f'(x){% end %} (curly-quote-safe), plus a
 display block:
 
-$$
+{% display_math() %}
 \Pr[\,\|e\| > t\,] \le 2\exp\!\left(-\frac{t^2}{2\sigma^2}\right).
-$$
+{% end %}
 
 Math is authored as plain `$...$` / `$$...$$` in `content-src/` and wrapped into
 raw shortcodes by `scripts/wrap_math.py`, so `smart_punctuation` never touches
@@ -26,11 +26,11 @@ it.
 
 {% aside(title="Aside") %}
 Asides hold tangential remarks. They render **Markdown**, including math such as
-$\sigma^2$ and links like [the LWE post](@/blog/lattices-for-programmers-pt1.md).
+{% inline_math() %}\sigma^2{% end %} and links like [the LWE post](@/blog/lattices-for-programmers-pt1.md).
 {% end %}
 
 {% warning() %}
-Warnings flag caveats. Math here is also safe: $\|x\|_\infty \le q/2$.
+Warnings flag caveats. Math here is also safe: {% inline_math() %}\|x\|_\infty \le q/2{% end %}.
 {% end %}
 
 # Figure

@@ -47,11 +47,11 @@ depends on the (classical) round complexity of the protocol.
 In particular, all classical communication must be MAC’d, and therefore expends
 [^one-time-mac]
 some constant amount of the key material both parties have.
-This means that a protocol which is $O(f(n))$ classical rounds must *also*
-have $O(f(n))$ bits of preshared randomness to execute, where $n$ is the
+This means that a protocol which is {% inline_math() %}O(f(n)){% end %} classical rounds must *also*
+have {% inline_math() %}O(f(n)){% end %} bits of preshared randomness to execute, where {% inline_math() %}n{% end %} is the
 amount of *quantum* bits communicated.
 
-Provided the algorithm can agree on $\omega(f(n))$ random bits, we would
+Provided the algorithm can agree on {% inline_math() %}\omega(f(n)){% end %} random bits, we would
 therefore have a strict “gain” in the number of shared bits upon a single
 execution of the protocol.
 We could then “bootstrap” this procedure to get an arbitrary number of

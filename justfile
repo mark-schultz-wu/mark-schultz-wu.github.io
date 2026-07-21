@@ -1,25 +1,30 @@
-# Authoring source lives in content-src/ (plain $..$ math).
-# `just build` / `just serve` regenerate content/ (math wrapped in shortcodes)
-# before invoking zola, so smart_punctuation & robust math work automatically.
+# Content is authored directly in content/ (standard Zola). Math goes inside
+# {% inline_math() %} / {% display_math() %} shortcodes, whose bodies bypass
+# Markdown so smart_punctuation & emphasis never touch equation internals.
+# `just check` lints for raw $..$ typed by habit. Zola builds content/ directly.
 
 # List available recipes.
 default:
     @just --list
 
-# Wrap content-src/ math into shortcodes -> content/.
-wrap:
-    python3 scripts/wrap_math.py
+# Live-reloading dev server, drafts included.
+serve:
+    zola serve --drafts
 
-# Build the site into public/.
-build: wrap
+# Build the site into public/ (production: excludes draft = true posts).
+build:
     zola build
 
-# Live-reloading dev server (regenerates content/ on content-src/ change).
-serve:
-    python3 scripts/dev.py
+# Static build into public/ INCLUDING draft = true posts (preview WIP output).
+build-drafts:
+    zola build --drafts
 
-# Validate internal links and markup.
-check: wrap
+# Lint: fail on raw $..$ math outside inline_math/display_math shortcodes.
+check-math:
+    python3 scripts/check_math.py
+
+# Validate math wrapping, then internal links and markup.
+check: check-math
     zola check
 
 # Kept separate from `build` so the site builds without the wasm toolchain.
@@ -36,6 +41,6 @@ demos:
         --out-dir "../../static/demos/$name" --out-name "$name"
     done
 
-# Remove generated output.
+# Remove generated build output (content/ is source now — never removed).
 clean:
-    rm -rf public content
+    rm -rf public

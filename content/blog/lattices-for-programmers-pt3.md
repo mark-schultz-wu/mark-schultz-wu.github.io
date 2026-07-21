@@ -16,19 +16,19 @@ Similarly to the private-key setting, we will first give a construction in the (
 
 For private-key encryption, our construction was easiest to understand in terms of the one-time pad.
 For public-key encryption, things are instead easiest in terms of *Diffie-Hellman Key Exchange*.
-Recall that, for a fixed element $g\in \mathbb{F}_p$, this works by
+Recall that, for a fixed element {% inline_math() %}g\in \mathbb{F}_p{% end %}, this works by
 
-1. sampling $r, s\gets \mathbb{F}_p$ (technically $\mathbb{Z}/(p-1)\mathbb{Z}$, but ignore this detail),
-2. exchanging $g^r, g^s$, and then
-3. having each party compute $(g^r)^s = g^{rs} = (g^s)^r$.
+1. sampling {% inline_math() %}r, s\gets \mathbb{F}_p{% end %} (technically {% inline_math() %}\mathbb{Z}/(p-1)\mathbb{Z}{% end %}, but ignore this detail),
+2. exchanging {% inline_math() %}g^r, g^s{% end %}, and then
+3. having each party compute {% inline_math() %}(g^r)^s = g^{rs} = (g^s)^r{% end %}.
 
-Diffie-Hellman works by computing $g^{rs}$ in two ways, where eacy way involves the “secret key” ($r$ or $s$) and “public key” ($g^r$ or $g^s$).
-For the (noiseless) LWE assumption, our secret key is $\vec s$, and public key is $A\vec s$.
+Diffie-Hellman works by computing {% inline_math() %}g^{rs}{% end %} in two ways, where eacy way involves the “secret key” ({% inline_math() %}r{% end %} or {% inline_math() %}s{% end %}) and “public key” ({% inline_math() %}g^r{% end %} or {% inline_math() %}g^s{% end %}).
+For the (noiseless) LWE assumption, our secret key is {% inline_math() %}\vec s{% end %}, and public key is {% inline_math() %}A\vec s{% end %}.
 Can we use this to “compute something in two ways” again?
 
 The answer is yes!
-In particular, we will compute $\vec r^tA\vec s$ in two ways, namely via $\vec r^t(A\vec s)$, and $(\vec r^t A)\vec s$.
-This means that we need the noiseless LWE sample $(A, A\vec s)$, and the *transposed* sample $(A^t, A^t\vec r)$ (as $(A^t\vec r)^t = \vec r^t A$).
+In particular, we will compute {% inline_math() %}\vec r^tA\vec s{% end %} in two ways, namely via {% inline_math() %}\vec r^t(A\vec s){% end %}, and {% inline_math() %}(\vec r^t A)\vec s{% end %}.
+This means that we need the noiseless LWE sample {% inline_math() %}(A, A\vec s){% end %}, and the *transposed* sample {% inline_math() %}(A^t, A^t\vec r){% end %} (as {% inline_math() %}(A^t\vec r)^t = \vec r^t A{% end %}).
 One of them we will store long-term (in the public key), while the other we will generate “fresh” (and store in the ciphertext).
 Without further ado, we have the following (noiseless) public-key cryptosystem
 
@@ -67,10 +67,10 @@ Without further ado, we have the following (noiseless) public-key cryptosystem
             m = (v - rAs) % q
             return m
 
-So ciphertexts contain the term $v = \vec r^tA\vec s + m$, and the share $(A^t, A^t\vec r)$ needed to decrypt.
-Actually, we can fully omit $A^t$ (as it already in the public key) for some small space savings.
+So ciphertexts contain the term {% inline_math() %}v = \vec r^tA\vec s + m{% end %}, and the share {% inline_math() %}(A^t, A^t\vec r){% end %} needed to decrypt.
+Actually, we can fully omit {% inline_math() %}A^t{% end %} (as it already in the public key) for some small space savings.
 
-While encryption/decryption are quite fast for this scheme (well under $.10$ seconds), it has a *significant* flaw, namely that it can only encrypt a *single* element from $\mathbb{Z}/q\mathbb{Z}$, which for $q\approx 3000$ is only like 12 bits.
+While encryption/decryption are quite fast for this scheme (well under {% inline_math() %}.10{% end %} seconds), it has a *significant* flaw, namely that it can only encrypt a *single* element from {% inline_math() %}\mathbb{Z}/q\mathbb{Z}{% end %}, which for {% inline_math() %}q\approx 3000{% end %} is only like 12 bits.
 An (unoptimized) way to fix this is to simply break your plaintext up into 12-bit long blocks, and encrypt multiple things.
 This introduces quite a bit of redundency that one can optimize away (and this is precisely what FrodoKEM does compared to what I have presented), but I will defer details of this to later.
 The main idea is to use the above template scheme, but with many of the matrices/vectors “resized” (i.e. with certain parameters tuned).
@@ -80,7 +80,7 @@ With that, we’ll discuss how one can make it secure.
 
 # Noisy (public-key) Lattice-based Encryption
 
-We again switch every usage of $(A, A\vec s)$ to $(A, A\vec s + \vec e)$.
+We again switch every usage of {% inline_math() %}(A, A\vec s){% end %} to {% inline_math() %}(A, A\vec s + \vec e){% end %}.
 This is fairly mechanical (and simple to verify that you got right), but as this verification step is somewhat technical (write down a security proof!) I will omit it.
 
     import random
@@ -128,13 +128,13 @@ This is fairly mechanical (and simple to verify that you got right), but as this
             # Decoding (q//2)*m + error_terms
             return round(v / (self.q//2)) % 2
 
-One can compute that the scheme is correct provided that $\lfloor (\langle sk, e'\rangle + \langle r, e\rangle + e'') / (q//2)\rceil =0$.
-If we choose $sk, \vec r$ as they were before (uniformly at random from $\mathbb{Z}/q\mathbb{Z}$, this will barely ever happen.
-Instead, we use the known result that one loses no security if one samples the LWE secret from the same distribution as the LWE error to sample $\vec{sk}, \vec r$ with each coefficient at most $B$.
-This yields correct encryption provided that $2nB^2 + B < q/4$.
+One can compute that the scheme is correct provided that {% inline_math() %}\lfloor (\langle sk, e'\rangle + \langle r, e\rangle + e'') / (q//2)\rceil =0{% end %}.
+If we choose {% inline_math() %}sk, \vec r{% end %} as they were before (uniformly at random from {% inline_math() %}\mathbb{Z}/q\mathbb{Z}{% end %}, this will barely ever happen.
+Instead, we use the known result that one loses no security if one samples the LWE secret from the same distribution as the LWE error to sample {% inline_math() %}\vec{sk}, \vec r{% end %} with each coefficient at most {% inline_math() %}B{% end %}.
+This yields correct encryption provided that {% inline_math() %}2nB^2 + B < q/4{% end %}.
 In practice you’ll get some cancellations between the random terms, but I won’t bother giving a refined analysis --- the intention is to point out that one can still get correct encryption, although in the public key setting you have to correct more error than the private key setting.
 
-Note that the noisy setting can encrypt even less useful data than the noiseless setting --- a single element of $\{0,1\}$ now, rather than $\mathbb{Z}/q\mathbb{Z}$.
+Note that the noisy setting can encrypt even less useful data than the noiseless setting --- a single element of {% inline_math() %}\{0,1\}{% end %} now, rather than {% inline_math() %}\mathbb{Z}/q\mathbb{Z}{% end %}.
 Again, this is merely an issue with the unoptimized scheme, and one can easily optimize things to encrypt more data.
 
 # Conclusion
@@ -144,7 +144,7 @@ The construction is an (aggressively unoptimized) version of the FrodoKEM crypto
 The main optimizations we are missing out on are
 
 1. the aforementioned technique of encrypting more than just a single bit, and
-2. a technique to compress the random matrix $A$ in the public key (which is $n^2\log_2 q$ bits large --- fairly big) to a short 128-bit seed, and
+2. a technique to compress the random matrix {% inline_math() %}A{% end %} in the public key (which is {% inline_math() %}n^2\log_2 q{% end %} bits large --- fairly big) to a short 128-bit seed, and
 3. optimizing the choice of bounded error distribution to be a *concentrated* bounded error distribution (think a Gaussian), allowing one to get tighter bounds on the noise one must correct.
 
 Everything else is essentially the same.
