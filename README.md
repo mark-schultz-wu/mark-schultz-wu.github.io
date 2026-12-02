@@ -13,6 +13,7 @@ sass/            Styles (compiled by Zola).
 static/          Verbatim assets (files/, images/).
 demos/           Rust→wasm crates, one per interactive demo. (see demos/README.md)
 scripts/         check_math.py (lint: no raw $..$ outside math shortcodes).
+notes/           Post ideas and planning (not built; Zola reads only content/).
 config.toml      Zola config.
 justfile         Task runner.
 .github/workflows/deploy.yml   Build + publish to GitHub Pages on push to master.
