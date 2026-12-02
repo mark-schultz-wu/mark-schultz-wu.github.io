@@ -47,37 +47,37 @@ cryptosystem is.
 
 Explicitly:
 
-1. The public-key is a product of two primes $N = pq$, along with some value $e$
-   (typically hard-coded to either 3, or the better choice [[^better]] of $$2^{16} + 1 =
-   65537$$).
-2. The secret-key is the pair $(p, q)$, along with an algorithm to compute “$e$th roots $$\bmod
-   N$$”, namely the map $c\mapsto c^{1/e}\bmod N$.
-3. Encryption maps $m\mapsto m^e\bmod N$, and
-4. Decryption maps $c\mapsto c^{1/e}\bmod N$.
+1. The public-key is a product of two primes {% inline_math() %}N = pq{% end %}, along with some value {% inline_math() %}e{% end %}
+   (typically hard-coded to either 3, or the better choice [[^better]] of {% display_math() %}2^{16} + 1 =
+   65537{% end %}).
+2. The secret-key is the pair {% inline_math() %}(p, q){% end %}, along with an algorithm to compute “{% inline_math() %}e{% end %}th roots {% display_math() %}\bmod
+   N{% end %}”, namely the map {% inline_math() %}c\mapsto c^{1/e}\bmod N{% end %}.
+3. Encryption maps {% inline_math() %}m\mapsto m^e\bmod N{% end %}, and
+4. Decryption maps {% inline_math() %}c\mapsto c^{1/e}\bmod N{% end %}.
 
-[^better]: Small choices of $e$ can [lead to attacks](https://en.wikipedia.org/wiki/Coppersmith%27s_attack#Low_public_exponent_attack) (if other mistakes are made as well).
+[^better]: Small choices of {% inline_math() %}e{% end %} can [lead to attacks](https://en.wikipedia.org/wiki/Coppersmith%27s_attack#Low_public_exponent_attack) (if other mistakes are made as well).
 
 It is straightforward to see that this scheme is *correct*.
 This is because
 
-$$m\stackrel{\mathsf{Enc}}{\mapsto}m^e\bmod
-N\stackrel{\mathsf{Dec}}{\mapsto}(m^e)^{1/e}\bmod N \equiv m\bmod N.$$
+{% display_math() %}m\stackrel{\mathsf{Enc}}{\mapsto}m^e\bmod
+N\stackrel{\mathsf{Dec}}{\mapsto}(m^e)^{1/e}\bmod N \equiv m\bmod N.{% end %}
 
-In words, encryption raises things to the $e$th power, and decryption takes
-$e$th roots.
+In words, encryption raises things to the {% inline_math() %}e{% end %}th power, and decryption takes
+{% inline_math() %}e{% end %}th roots.
 Provided these notions are defined sensibly, they are inverses, and everything
 works out.
 
 One then shows a variety of things, such as
-* if you know $(p,q)$, you can efficiently take $e$th roots, and
-* if you don’t know $(p,q)$, the “obvious” way to take $e$th roots is factoring
-  $N$ first [[^inequivalent]].
+* if you know {% inline_math() %}(p,q){% end %}, you can efficiently take {% inline_math() %}e{% end %}th roots, and
+* if you don’t know {% inline_math() %}(p,q){% end %}, the “obvious” way to take {% inline_math() %}e{% end %}th roots is factoring
+  {% inline_math() %}N{% end %} first [[^inequivalent]].
 
-[^inequivalent]: It is known that factoring *suffices* to take $e$th roots, but it is not known to be *necessary*, i.e. there may be faster approaches.
+[^inequivalent]: It is known that factoring *suffices* to take {% inline_math() %}e{% end %}th roots, but it is not known to be *necessary*, i.e. there may be faster approaches.
 The above is (roughly) a simple presentation of the RSA cryptosystem in a
 “textbook” form.
-Standard presentations describe in detail how you actually take $e$th roots
-given the factorization $(p, q)$, but this won’t be needed in my series.
+Standard presentations describe in detail how you actually take {% inline_math() %}e{% end %}th roots
+given the factorization {% inline_math() %}(p, q){% end %}, but this won’t be needed in my series.
 
 ## Merits of Textbook RSA
 
@@ -126,7 +126,7 @@ Yay!
 
 The issue with this naive approach is that it is utterly infeasible.
 As mentioned, RSA requires 2048-bit integers, or 1024-bit primes.
-To verify that a number is prime, the above primality test requires (roughly) $\sqrt{n}$ operations, or $2^{512}$.
+To verify that a number is prime, the above primality test requires (roughly) {% inline_math() %}\sqrt{n}{% end %} operations, or {% inline_math() %}2^{512}{% end %}.
 This is to say that the above (natural) primality testing algorithm that many students happily write down is secretely an exponential-time algorithm, and therefore cannot be used for any actual instantiation of RSA.
 
 Therefore, to *actually* implement RSA you need to discuss fast primality testing algorithms (for example [Miller-Rabin](https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test)).
@@ -161,29 +161,29 @@ With that, we’ll discuss the underlying hard problem the constructions will be
 
 Similarly to the constructions I describe, I’ll go over noiseless and noisy versions of the Learning with Errors Assumption.
 Both are most simply phrased in terms of modular matrix arithmetic.
-Throughout, all operations are done modulo $q$ for some (not necessairly prime) number $q\in\mathbb{N}$.
-This is true even for “implicit” operations, for example the additions and multiplications that occur as part of a matrix-vector product $A\vec v$.
+Throughout, all operations are done modulo {% inline_math() %}q{% end %} for some (not necessairly prime) number {% inline_math() %}q\in\mathbb{N}{% end %}.
+This is true even for “implicit” operations, for example the additions and multiplications that occur as part of a matrix-vector product {% inline_math() %}A\vec v{% end %}.
 
 ## Noiseless
 
-> Let $n, q\in\mathbb{N}$ be integers. Let $\vec s\gets (\mathbb{Z}/q\mathbb{Z})^n$ be a uniformly random (secret) vector. Then, the Noiseless Learning with Errors assumption is that, for $A\gets (\mathbb{Z}/q\mathbb{Z})^{n\times n}$ a uniformly random (public) matrix, then $(A, A\vec s)$ is hard to distinguish from uniformly random.
+> Let {% inline_math() %}n, q\in\mathbb{N}{% end %} be integers. Let {% inline_math() %}\vec s\gets (\mathbb{Z}/q\mathbb{Z})^n{% end %} be a uniformly random (secret) vector. Then, the Noiseless Learning with Errors assumption is that, for {% inline_math() %}A\gets (\mathbb{Z}/q\mathbb{Z})^{n\times n}{% end %} a uniformly random (public) matrix, then {% inline_math() %}(A, A\vec s){% end %} is hard to distinguish from uniformly random.
 
-So, the noiseless Learning with Errors assumption is about the pseudo-randomness of matrix-vector products $A\vec s$.
+So, the noiseless Learning with Errors assumption is about the pseudo-randomness of matrix-vector products {% inline_math() %}A\vec s{% end %}.
 Without wasting too many words on this assumption, I’ll simply say that standard linear-algebraic techniques (for example Gaussian elimination) suffice to show that this is insecure.
-In particular,given $(A, A\vec s)$, it is straightforward to recover $\vec s$.
+In particular,given {% inline_math() %}(A, A\vec s){% end %}, it is straightforward to recover {% inline_math() %}\vec s{% end %}.
 This is what we call in cryptography “bad”.
 
 ## Noisy
 
 One way to attempt to stop this attack is to introduce noise (we will discuss later how Gaussian elimination behaves with respect to noise).
 
-> Let $n, q\in\mathbb{N}$ be integers, and let $\chi$ be a distribution on “small” integers modulo $q$. Let $\vec s\gets (\mathbb{Z}/q\mathbb{Z})^n$ be a uniformly random (secret) vector. Then, the Learning with Errors assumption is that, for $A\gets (\mathbb{Z}/q\mathbb{Z})^{n\times n}$ a uniformly random (public) matrix and $\vec e\gets \chi^n$, then $(A, A\vec s +\vec e)$ is hard to distinguish from uniformly random.
+> Let {% inline_math() %}n, q\in\mathbb{N}{% end %} be integers, and let {% inline_math() %}\chi{% end %} be a distribution on “small” integers modulo {% inline_math() %}q{% end %}. Let {% inline_math() %}\vec s\gets (\mathbb{Z}/q\mathbb{Z})^n{% end %} be a uniformly random (secret) vector. Then, the Learning with Errors assumption is that, for {% inline_math() %}A\gets (\mathbb{Z}/q\mathbb{Z})^{n\times n}{% end %} a uniformly random (public) matrix and {% inline_math() %}\vec e\gets \chi^n{% end %}, then {% inline_math() %}(A, A\vec s +\vec e){% end %} is hard to distinguish from uniformly random.
 
-The hardness of this problem depends *heavily* on the underlying choice of parameters $n, q, \chi$ (and there are many variants of this problem I will not describe).
-As mentioned before, if there is no noise (i.e. $\chi$ is concentrated on $\{0\}$) the problem is broken.
-If $\chi$ is uniform on $\mathbb{Z}/q\mathbb{Z}$, is is also straightforward to show that the problem is “perfectly secure” (but unfortunately, it is not known to be useful for cryptographic constructions).
-This leaves the intermediate case, where $\chi$ is a distribution on some subset of $\mathbb{Z}/q\mathbb{Z}$ (that is not solely $\{0\}$).
-For even fairly small subsets (say $[-10, 10]$), this is thought to be secure.
+The hardness of this problem depends *heavily* on the underlying choice of parameters {% inline_math() %}n, q, \chi{% end %} (and there are many variants of this problem I will not describe).
+As mentioned before, if there is no noise (i.e. {% inline_math() %}\chi{% end %} is concentrated on {% inline_math() %}\{0\}{% end %}) the problem is broken.
+If {% inline_math() %}\chi{% end %} is uniform on {% inline_math() %}\mathbb{Z}/q\mathbb{Z}{% end %}, is is also straightforward to show that the problem is “perfectly secure” (but unfortunately, it is not known to be useful for cryptographic constructions).
+This leaves the intermediate case, where {% inline_math() %}\chi{% end %} is a distribution on some subset of {% inline_math() %}\mathbb{Z}/q\mathbb{Z}{% end %} (that is not solely {% inline_math() %}\{0\}{% end %}).
+For even fairly small subsets (say {% inline_math() %}[-10, 10]{% end %}), this is thought to be secure.
 If you actually want to get parameters that are plausibly secure, tools [[^estimator]] have been built by the community, but I won’t bother formally checking the parameters I use are fine (they’re larger than what everyone else uses, so it should be fine).
 
 [^estimator]: https://lattice-estimator.readthedocs.io/en/latest/?badge=latest
@@ -199,7 +199,7 @@ I’ll describe a few below, where again given my elementary focus I will keep t
 This is to say that the rest of this section will be “informal but formalizable”.
 
 Before proceeding, I will say that the “real reason” why LWE is thought to be hard is because a lot of people have tried breaking it, and haven’t had much success.
-In particular, the best attacks take roughly time $2^{cn}$ for $c\approx 0.292$. This is better than RSA ($2^{\sqrt[3]{n}}$), and worse than elliptic-curve discrete logarithm ($2^{n/2}$).
+In particular, the best attacks take roughly time {% inline_math() %}2^{cn}{% end %} for {% inline_math() %}c\approx 0.292{% end %}. This is better than RSA ({% inline_math() %}2^{\sqrt[3]{n}}{% end %}), and worse than elliptic-curve discrete logarithm ({% inline_math() %}2^{n/2}{% end %}).
 
 It’s an open secret in cryptography that we can’t have “real reasons” why any particular problem is hard, as it is consistent with what is known in complexity theory that P = NP, and cryptography doesn’t exist.
 Of course, few cryptographers *believe* this, but we can’t rule it out!
@@ -222,8 +222,8 @@ It is well-known in coding theory that
 This is to say that when I talk about “random linear codes” below, this can be interpreted as “effectively optimal codes”.
 
 Anyway, LWE can be interpreted as a problem regarding the decodability of random linear codes.
-In particular, the problem of going from $(A, A\vec s +\vec e)$ can be interpreted as being given a description of a random linear code ($A$), and a noisy encoding of a message ($A\vec s + \vec e$), and being asked to decode it to get back $\vec s$.
-Note that this is slightly different than the statement of LWE that I used (which was simply that of *distinguishing* $(A, A\vec s+\vec e)$ from random --- a maybe easier task), but in most settings these problems are known to be equivalent.
+In particular, the problem of going from {% inline_math() %}(A, A\vec s +\vec e){% end %} can be interpreted as being given a description of a random linear code ({% inline_math() %}A{% end %}), and a noisy encoding of a message ({% inline_math() %}A\vec s + \vec e{% end %}), and being asked to decode it to get back {% inline_math() %}\vec s{% end %}.
+Note that this is slightly different than the statement of LWE that I used (which was simply that of *distinguishing* {% inline_math() %}(A, A\vec s+\vec e){% end %} from random --- a maybe easier task), but in most settings these problems are known to be equivalent.
 
 In summary, if LWE is easy, coding theorists are able to efficiently decode a certain class of effectively optimal codes [[^AWGN]].
 Note that this is different from other cryptographic problems --- factoring large numbers is not practically useful outside of attacking cryptographic constructions.
@@ -238,16 +238,16 @@ How does introducing noise change things?
 
 For a (very) brief refresher on Gaussian elimination, you are given some system of equations
 
-$$ax+by = e,\qquad a'x+b'y = e',$$
+{% display_math() %}ax+by = e,\qquad a'x+b'y = e',{% end %}
 
-and must try to find some solution $(x,y)$ to both of them.
+and must try to find some solution {% inline_math() %}(x,y){% end %} to both of them.
 Gaussian Elimination proceeds by taking linear combinations of the equations to “cancel out” unknowns.
-For example, multiplying the first equation by $a'$, the second by $a$, and subtracting leads to
+For example, multiplying the first equation by {% inline_math() %}a'{% end %}, the second by {% inline_math() %}a{% end %}, and subtracting leads to
 
-$$(a'b-b'a)y = a'e-e'a.$$
+{% display_math() %}(a'b-b'a)y = a'e-e'a.{% end %}
 
-Roughly speaking, this can let us “remove a dimension” from an LWE instance, i.e. convert a dimension $n$ LWE instance to a dimension $n-1$ LWE instance.
-Removing this dimension comes at a cost though --- the error goes from $|e|$ to $|a'e-e'a|$, which is quite likely larger than $2|e|$.
+Roughly speaking, this can let us “remove a dimension” from an LWE instance, i.e. convert a dimension {% inline_math() %}n{% end %} LWE instance to a dimension {% inline_math() %}n-1{% end %} LWE instance.
+Removing this dimension comes at a cost though --- the error goes from {% inline_math() %}|e|{% end %} to {% inline_math() %}|a'e-e'a|{% end %}, which is quite likely larger than {% inline_math() %}2|e|{% end %}.
 This is to say that each dimension we double we (probably) lose a factor 2 in the error, so trying to solve LWE with Gaussian Elimination makes the error grow exponentially, so only works for *very* small error settings.
 
 ## A Warning Regarding NP-hardness
@@ -269,26 +269,26 @@ Now, the LWE problem is *sort of* related to an NP-hard problem.
 It’s one of the things cryptographers get most excited about (called the “worst-case to average-case reduction”).
 The “sort of” there carries a lot of weight though, so lets talk about it.
 
-There is a problem called $\mathsf{SVP}_\gamma$ (the Gap Shortest Vector Problem with approximation factor $\gamma$).
-This is a decision problem, where given a matrix $A$ and number $t$, one has to decide if
+There is a problem called {% inline_math() %}\mathsf{SVP}_\gamma{% end %} (the Gap Shortest Vector Problem with approximation factor {% inline_math() %}\gamma{% end %}).
+This is a decision problem, where given a matrix {% inline_math() %}A{% end %} and number {% inline_math() %}t{% end %}, one has to decide if
 
-1. $\min_{\vec z \in \mathbb{Z}^n\setminus\{0\}} \lVert A\vec z\rVert < t$, or
-2. $\min_{\vec z\in\mathbb{Z}^n\setminus\{0\}} \lVert A\vec z\rVert \geq \gamma t$.
+1. {% inline_math() %}\min_{\vec z \in \mathbb{Z}^n\setminus\{0\}} \lVert A\vec z\rVert < t{% end %}, or
+2. {% inline_math() %}\min_{\vec z\in\mathbb{Z}^n\setminus\{0\}} \lVert A\vec z\rVert \geq \gamma t{% end %}.
 
-If $t \leq \min_{\vec z\in \mathbb{Z}^n\setminus\{0\}} \lVert A\vec z\rVert < \gamma t$, the algorithm can say whatever (both “true” and “false” count as correct behavior).
-The idea is roughly as follows --- when $\gamma = 1$, the algorithm has to *perfectly* distinguish between the two cases, while for $\gamma > 1$, the algorithm only has to distinguish between instances that are “far apart” in a way that is measured by $\gamma$.
+If {% inline_math() %}t \leq \min_{\vec z\in \mathbb{Z}^n\setminus\{0\}} \lVert A\vec z\rVert < \gamma t{% end %}, the algorithm can say whatever (both “true” and “false” count as correct behavior).
+The idea is roughly as follows --- when {% inline_math() %}\gamma = 1{% end %}, the algorithm has to *perfectly* distinguish between the two cases, while for {% inline_math() %}\gamma > 1{% end %}, the algorithm only has to distinguish between instances that are “far apart” in a way that is measured by {% inline_math() %}\gamma{% end %}.
 So the problem has gotten easier in some controlled way.
 
-Anyway, {% mi() %}\mathsf{SVP}_1{% end %} is (under some reasonable technical assumptions) NP-hard.
-With some other technical details omitted, if you can solve LWE you can also solve $\mathsf{SVP}_{\Omega(\sqrt{n})}$.
+Anyway, {% inline_math() %}\mathsf{SVP}_1{% end %} is (under some reasonable technical assumptions) NP-hard.
+With some other technical details omitted, if you can solve LWE you can also solve {% inline_math() %}\mathsf{SVP}_{\Omega(\sqrt{n})}{% end %}.
 Some people mis-interpret this, and say “lattice-based encryption is based on an NP-hard problem”.
-This is wrong though --- formally, {% mi() %}\mathsf{SVP}_{\Omega(\sqrt{n})}{% end %} is known to be in NP and coNP, so (under even more technical assumptions [[^PHcollapse]]) *can’t* be NP-hard.
+This is wrong though --- formally, {% inline_math() %}\mathsf{SVP}_{\Omega(\sqrt{n})}{% end %} is known to be in NP and coNP, so (under even more technical assumptions [[^PHcollapse]]) *can’t* be NP-hard.
 
 [^PHcollapse]: Formally, it is not NP-hard unless the polynomial hierarchy collapses all the way.
 
-There are other caveats about concretely applying the aforementioned connection to {% mi() %}\mathsf{SVP}_\gamma{% end %} (that have to do with “tightness” of the reduction).
-Roughly speaking, the issue is one of “hidden constants in $O(\cdot)$ notation”.
-For example, [one analysis](https://eprint.iacr.org/2016/360.pdf) of the aforementioned reduction is that if one can solve LWE in time $T$, then one can solve $\mathsf{SVP}_{\Omega(\sqrt{n})}$ in time $\approx 2^{500}T$.
+There are other caveats about concretely applying the aforementioned connection to {% inline_math() %}\mathsf{SVP}_\gamma{% end %} (that have to do with “tightness” of the reduction).
+Roughly speaking, the issue is one of “hidden constants in {% inline_math() %}O(\cdot){% end %} notation”.
+For example, [one analysis](https://eprint.iacr.org/2016/360.pdf) of the aforementioned reduction is that if one can solve LWE in time {% inline_math() %}T{% end %}, then one can solve {% inline_math() %}\mathsf{SVP}_{\Omega(\sqrt{n})}{% end %} in time {% inline_math() %}\approx 2^{500}T{% end %}.
 It is possible that more efficient reductions are found, but the current ones are mostly asymptotically interesting.
 
 ## Quantum Hardness?
@@ -301,14 +301,14 @@ In particular, Factoring and the Discrete Logarithm problem can both be phrased 
 Can lattice-based encryption be phrased as an HSP instance?
 The answer is (perhaps surprisingly, given the claimed quantum security) *yes*.
 
-HSP instances are parameterzed by a choice of group $G$.
-The HSP instances we know how to solve efficiently are mostly over *abelian* groups $G$.
+HSP instances are parameterzed by a choice of group {% inline_math() %}G{% end %}.
+The HSP instances we know how to solve efficiently are mostly over *abelian* groups {% inline_math() %}G{% end %}.
 Lattice-based encryption can be phrased as an HSP over a *non-abelian* group (the Dihedral group).
 There are some reasons to think this abelian/non-abelian difference should be a structural “switching point” in the complexity of the problem (the HSP heavily relies on the quantum fourier transform, and fourier transforms are *much* nicer over abelian groups).
 
 That all being said, there is nothing stopping someone from giving a quantum attack on LWE tomorrow, similarly to how there’s nothing stopping someone from giving a linear-time algorithm for SAT tomorrow [[^SAT]].
 Such uncertainty is a core part of cryptography.
 
-[^SAT]: See [here](https://cstheory.stackexchange.com/questions/93/what-are-the-best-current-lower-bounds-on-3sat) for some discussion on explicit bounds on the running time of a SAT algorithm. None preclude an algorithm of both $O(n)$ running time and space.
+[^SAT]: See [here](https://cstheory.stackexchange.com/questions/93/what-are-the-best-current-lower-bounds-on-3sat) for some discussion on explicit bounds on the running time of a SAT algorithm. None preclude an algorithm of both {% inline_math() %}O(n){% end %} running time and space.
 
 ----

@@ -1,3 +1,15 @@
+{# Note callout. Pass fold=true for a click-to-expand <details> (collapsed by
+   default; add open=true to start expanded). Default is an always-visible box. #}
+{% if fold %}
+<details class="callout callout-note callout-fold"{% if open %} open{% endif %}>
+  <summary class="callout-title">{{ title | default(value="Aside") }}</summary>
+  <div class="callout-body">
+
+{{ body | markdown | safe }}
+
+  </div>
+</details>
+{% else %}
 <aside class="callout callout-note">
   {% if title %}<p class="callout-title">{{ title }}</p>{% endif %}
   <div class="callout-body">
@@ -6,3 +18,4 @@
 
   </div>
 </aside>
+{% endif %}

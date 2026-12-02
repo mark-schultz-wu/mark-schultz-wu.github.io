@@ -1,6 +1,6 @@
 # Standard Zola config (built with official zola v0.22.1). Content is authored
-# in content-src/ (plain $..$ math) and generated into content/ by
-# scripts/wrap_math.py — build via `just build`.
+# directly in content/; math goes in {% inline_math() %} / {% display_math() %}
+# shortcodes. Build via `just build`; `just check` lints for raw $..$ math.
 # Custom domain: served via static/CNAME (copied into public/ at build), with
 # DNS CNAME mark -> mark-schultz-wu.github.io and the domain set in Settings -> Pages.
 base_url = "https://mark.schultz-wu.com"
@@ -39,8 +39,8 @@ skip_anchor_prefixes = [
 # Collect footnote definitions into a list at the bottom of each page
 # (kramdown did this; pulldown-cmark renders them in-place without it).
 bottom_footnotes = true
-# Safe now: all math is wrapped into shortcodes by scripts/wrap_math.py, so
-# smart quotes/dashes never touch equation internals (primes, subscripts).
+# Safe: all math lives in inline_math/display_math shortcodes (bodies bypass
+# Markdown), so smart quotes/dashes never touch equation internals.
 smart_punctuation = true
 
 [markdown.highlighting]

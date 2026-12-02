@@ -7,27 +7,27 @@ author-written Rust → WebAssembly interactive demos.
 ## Layout
 
 ```
-content-src/     Authoring source. Plain $..$ / $$..$$ math. EDIT HERE.
-content/         Generated from content-src/ by scripts/wrap_math.py. (gitignored)
-templates/       Tera templates + shortcodes/ (mi, md, aside, warning, figure, demo).
+content/         Posts and pages (Markdown; math in inline_math/display_math shortcodes).
+templates/       Tera templates + shortcodes/ (inline_math, display_math, aside, warning, figure, demo).
 sass/            Styles (compiled by Zola).
 static/          Verbatim assets (files/, images/).
 demos/           Rust→wasm crates, one per interactive demo. (see demos/README.md)
-scripts/         wrap_math.py (math→shortcodes), dev.py (live-reload poller).
+scripts/         check_math.py (lint: no raw $..$ outside math shortcodes).
 config.toml      Zola config.
 justfile         Task runner.
 .github/workflows/deploy.yml   Build + publish to GitHub Pages on push to master.
 ```
 
-## Why `content-src/` → `content/`
+## Math authoring
 
 Zola's Markdown engine (pulldown-cmark) mangles `_`/`*` inside `$math$` as
 emphasis and (with `smart_punctuation`) rewrites `'`/`"` into curly forms that
-break KaTeX (a curly prime loses its glyph). `scripts/wrap_math.py` copies
-`content-src/` to `content/`, wrapping every math span in a raw-passthrough
-shortcode (`{% mi() %}` / `{% md() %}`) whose body bypasses Markdown — so math
-is immune and `smart_punctuation` can stay on globally. **Always edit
-`content-src/`; never edit `content/`.**
+break KaTeX (a curly prime loses its glyph). So math is **not** written as raw
+`$..$`; it goes inside the `{% inline_math() %}..{% end %}` /
+`{% display_math() %}..{% end %}` shortcodes, whose bodies bypass Markdown — so
+equations are immune and `smart_punctuation` can stay on globally. `just check`
+runs `scripts/check_math.py`, which fails on any raw `$..$` typed by
+habit (escape a literal dollar in prose as `\$`).
 
 ## Developing
 
@@ -36,9 +36,9 @@ Requires [`just`](https://github.com/casey/just) and official
 fine — the config is standard `config.toml`).
 
 ```
-just serve     # regenerate content/ on change + live-reloading zola server
-just build     # wrap math, then `zola build` into public/
-just check     # validate internal links (@/blog/*.md) and markup
+just serve     # live-reloading zola server (drafts included)
+just build     # `zola build` into public/ (production; excludes drafts)
+just check     # lint math wrapping, then validate internal links & markup
 just demos     # compile demos/*/ to wasm under static/demos/  (needs wasm-pack)
 just --list    # all recipes
 ```
@@ -46,7 +46,7 @@ just --list    # all recipes
 ## Deploying
 
 `.github/workflows/deploy.yml` builds on every push to `master` (installs
-official zola v0.22.1, runs `wrap_math.py` + `zola build`) and publishes
+official zola v0.22.1, runs `zola build`) and publishes
 `public/` to GitHub Pages. **One-time manual step:** in repo Settings → Pages,
 set Source = "GitHub Actions".
 
