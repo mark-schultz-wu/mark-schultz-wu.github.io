@@ -207,7 +207,7 @@ witness* {% inline_math() %}w{% end %}.
 Formally
 
 > An interactive proof system {% inline_math() %}(P, V){% end %} for an NP language {% inline_math() %}L{% end %} and NP
-> relation {% inline_math() %}R_L = \left\lbrace (x, w) : x\in L}\right\rbrace{% end %} (and {% inline_math() %}w{% end %} is a witness --- this latex
+> relation {% inline_math() %}R_L = \left\lbrace (x, w) : x\in L\right\rbrace{% end %} (and {% inline_math() %}w{% end %} is a witness --- this latex
 > compiler is not good) is said to be
 > *zero-knowledge* if there exists a PPT oracle machine {% inline_math() %}S{% end %} such that, for
 > every PPT algorithm {% inline_math() %}V^\ast{% end %}, it holds that
