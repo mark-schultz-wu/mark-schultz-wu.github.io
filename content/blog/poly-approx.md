@@ -163,7 +163,7 @@ some Bernstein-type operator applied to the {% inline_math() %}\mathsf{sgn}(x){%
 If this is the case, we could try to apply their approximation to other
 functions {% inline_math() %}C[0,1]{% end %}, and see what happens.
 
-Our goal is to view their function as a sum {% inline_math() %}\sum_{k = 0}^n \mathsf{sign}(\?)b_{n,k}(x){% end %}, where {% inline_math() %}b_{n,k}(x){% end %} are related to the
+Our goal is to view their function as a sum {% inline_math() %}\sum_{k = 0}^n \mathsf{sgn}(x_k)b_{n,k}(x){% end %}, where the {% inline_math() %}x_k{% end %} are sample points (for the classical Bernstein operator, {% inline_math() %}x_k = k/n{% end %}) and {% inline_math() %}b_{n,k}(x){% end %} are related to the
 probability mass function of some distribution.
 This is (unfortunately) rather difficult to do --- this is because:
 
@@ -171,8 +171,8 @@ This is (unfortunately) rather difficult to do --- this is because:
 \begin{aligned}
 \sum_{k = 0}^n b_{n,k}(x) &= \sum_{k = 0}^n x(1-x^2)^k\\
 &=x\sum_{k = 0}^n(1-x^2)^k\\
-&=x\frac{1-(1-x^2)^{k+1}}{x^2}\\
-&=\frac{1-(1-x^2)^{k+1}}{x}
+&=x\frac{1-(1-x^2)^{n+1}}{x^2}\\
+&=\frac{1-(1-x^2)^{n+1}}{x}
 \end{aligned}
 {% end %}
 
