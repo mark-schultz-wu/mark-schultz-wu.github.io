@@ -1,5 +1,8 @@
 # Zola build output.
 /public/
+# Drafts build used by `just check-katex`, and its pinned KaTeX.
+/.katex-build/
+/scripts/node_modules/
 # Compiled wasm demos (make demos) and Rust build artifacts.
 /static/demos/
 /demos/*/target/

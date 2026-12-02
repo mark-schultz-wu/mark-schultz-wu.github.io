@@ -23,6 +23,13 @@ build-drafts:
 check-math:
     uv run --no-project python -I scripts/check_math.py
 
+# Render every equation (drafts included) with the KaTeX version the site loads,
+# errors on. Needs node/npm; KaTeX is pinned in scripts/package-lock.json.
+check-katex:
+    npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+    zola build --drafts --force -o .katex-build
+    node scripts/check_katex.js .katex-build templates/base.html
+
 # Validate math wrapping, then internal links and markup.
 check: check-math
     zola check
@@ -43,4 +50,4 @@ demos:
 
 # Remove generated build output (content/ is source now — never removed).
 clean:
-    rm -rf public
+    rm -rf public .katex-build

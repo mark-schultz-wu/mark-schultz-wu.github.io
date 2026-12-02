@@ -12,7 +12,8 @@ templates/       Tera templates + shortcodes/ (inline_math, display_math, aside,
 sass/            Styles (compiled by Zola).
 static/          Verbatim assets (files/, images/).
 demos/           Rust→wasm crates, one per interactive demo. (see demos/README.md)
-scripts/         check_math.py (lint: no raw $..$ outside math shortcodes).
+scripts/         check_math.py (lint: no raw $..$ outside math shortcodes);
+                 check_katex.js (render every equation with the site's KaTeX: just check-katex).
 notes/           Post ideas and planning (not built; Zola reads only content/).
 config.toml      Zola config.
 justfile         Task runner.

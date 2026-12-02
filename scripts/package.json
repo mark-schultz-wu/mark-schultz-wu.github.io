@@ -1,0 +1,8 @@
+{
+  "name": "blog-scripts",
+  "private": true,
+  "description": "Pinned KaTeX for check_katex.js; must match the version templates/base.html loads.",
+  "dependencies": {
+    "katex": "0.16.11"
+  }
+}
